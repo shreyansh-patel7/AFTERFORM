@@ -1,0 +1,1312 @@
+/* ============================================================
+   AFTERFORM — shop / collection / lookbook / story / footer
+   Every class in this file is namespaced `sh-`.
+   ============================================================ */
+
+/* ---------- shared ---------- */
+
+.sh-rule {
+  position: relative;
+  align-self: start;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding-bottom: 5px;
+  transition: color 0.4s var(--e-out);
+}
+
+.sh-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--edge);
+  transform-origin: left;
+  transition:
+    transform 0.55s var(--e-out),
+    background-color 0.4s linear;
+}
+
+.sh-rule:hover {
+  color: var(--bone);
+}
+
+.sh-rule:hover::after {
+  background: var(--oxide);
+  transform: scaleX(1.06);
+}
+
+.sh-rise {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.9s var(--e-out),
+    transform 1s var(--e-out);
+}
+
+.sh-rise.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================= shop ================= */
+
+.sh-shop {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  padding-block: clamp(78px, 13vh, 172px);
+}
+
+.sh-shop__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: clamp(18px, 4vw, 64px);
+  margin-bottom: clamp(30px, 5vw, 62px);
+}
+
+.sh-shop__title {
+  color: var(--bone);
+}
+
+.sh-shop__intro {
+  margin: 0;
+  padding-bottom: 6px;
+}
+
+.sh-shop__bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: var(--rail);
+  padding-bottom: 12px;
+  margin-bottom: clamp(26px, 4vw, 54px);
+}
+
+.sh-shop__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.4vw, 34px);
+}
+
+.sh-filter {
+  position: relative;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding-bottom: 9px;
+  transition: color 0.35s var(--e-out);
+}
+
+.sh-filter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--oxide);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--e-out);
+}
+
+.sh-filter:hover {
+  color: var(--bone-dim);
+}
+
+.sh-filter.is-on {
+  color: var(--oxide);
+}
+
+.sh-filter.is-on::after {
+  transform: scaleX(1);
+}
+
+.sh-shop__showing {
+  padding-bottom: 9px;
+}
+
+.sh-shop__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 40px) clamp(14px, 2vw, 30px);
+  /* each plate is now cut to its own photograph's proportion, so cards in
+     a row have different heights. They hang from the top of the row
+     instead of stretching — a stretched card would grow dark space under
+     its footer rather than growing the picture. */
+  align-items: start;
+}
+
+/* asymmetric rhythm — the middle column sits a beat lower */
+.sh-shop__grid > .sh-card:nth-child(3n + 2) {
+  margin-top: clamp(0px, 3.4vw, 60px);
+}
+
+/* ================= archive index =================
+   The nine pieces with no campaign photograph. They are set as type,
+   not as pictures, so nothing invented ever stands in for a shot. */
+
+.sh-index {
+  margin-top: clamp(40px, 6vw, 90px);
+  border-top: var(--rail);
+}
+
+.sh-index__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0 clamp(10px, 1.6vw, 22px);
+}
+
+.sh-index__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sh-index__row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 7rem 5.5rem;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 34px);
+  width: 100%;
+  padding: clamp(13px, 1.5vw, 20px) 2px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  color: var(--bone-dim);
+  cursor: pointer;
+  transition:
+    color 0.4s linear,
+    background-color 0.4s linear,
+    padding-left 0.5s var(--e-out);
+}
+
+.sh-index__list li:last-child .sh-index__row {
+  border-bottom: 1px solid var(--edge);
+}
+
+.sh-index__row:hover,
+.sh-index__row:focus-visible {
+  color: var(--bone);
+  background: var(--ink-2);
+  padding-left: clamp(8px, 1vw, 16px);
+}
+
+.sh-index__cat {
+  color: var(--gray-dim);
+}
+
+.sh-index__name {
+  font-size: clamp(0.98rem, 1.5vw, 1.3rem);
+  letter-spacing: 0.01em;
+}
+
+.sh-index__fit {
+  color: var(--gray);
+}
+
+.sh-index__price {
+  text-align: right;
+  color: var(--bone);
+}
+
+@media (max-width: 860px) {
+  .sh-index__row {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+
+  .sh-index__cat {
+    order: 1;
+  }
+
+  .sh-index__price {
+    order: 2;
+  }
+
+  .sh-index__name {
+    order: 3;
+  }
+
+  .sh-index__fit {
+    order: 4;
+    text-align: right;
+  }
+}
+
+.sh-shop__after {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: var(--rail);
+  margin-top: clamp(34px, 5vw, 72px);
+  padding-top: 16px;
+}
+
+/* ================= product card ================= */
+
+.sh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sh-card__frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-2);
+  border: 1px solid var(--edge);
+  transition:
+    transform 0.65s var(--e-out),
+    background-color 0.6s linear,
+    border-color 0.6s linear;
+}
+
+.sh-card.is-live .sh-card__frame {
+  transform: translate3d(0, -5px, 0);
+  /* the background stays put: the plate inside is a photograph levelled
+     onto --ink-2, and lifting the frame colour would draw a rectangle
+     around it. The border carries the hover instead. */
+  border-color: var(--smoke);
+}
+
+.sh-card__idx,
+.sh-card__cat {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+}
+
+.sh-card__idx {
+  left: 12px;
+  color: var(--gray);
+}
+
+.sh-card__cat {
+  right: 12px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+/* ---------- the plate ----------
+   The frame's aspect follows the PHOTOGRAPH, not a house tile size.
+   Every kit is shot at its own proportion — tee 1000x1250 (0.80),
+   bottom 1000x2010 (0.50), sneaker and sunglasses 1000x420 (2.38),
+   cap 1000x700 (1.43) — and the plate is `xMidYMid meet` inside this
+   box, so one shared 4:5 frame letterboxed the wide pieces into a
+   third of their own card and left the rest as dark air. Four shapes
+   instead, each sized so the photograph very nearly fills it. */
+.sh-card__art {
+  /* 0.80 — the tee, and the fallback for any unphotographed piece */
+  aspect-ratio: 4 / 5;
+  padding: clamp(18px, 3vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 60%;
+  transition: transform 0.8s var(--e-out);
+}
+
+.sh-card__art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* the sneaker and the sunglasses are photographed about 2.4:1 — the pair
+   3/4, the profiles, the heels. They lose their side padding entirely and
+   most of their vertical padding, so the shot is the card rather than a
+   strip floating in the middle of one. */
+.sh-card__art--wide {
+  aspect-ratio: 2 / 1;
+  padding: clamp(10px, 1.6vw, 18px) 0;
+}
+
+/* the cap sits about 1.43:1 */
+.sh-card__art--mid {
+  aspect-ratio: 4 / 3;
+}
+
+/* the bottom wear is a 1:2 flat lay. A frame at its true proportion
+   would be twice the height of its neighbours, so it takes the tallest
+   frame the grid can carry and gives back its vertical padding. */
+.sh-card__art--tall {
+  aspect-ratio: 5 / 8;
+  padding-top: clamp(10px, 1.6vw, 18px);
+  padding-bottom: clamp(10px, 1.6vw, 18px);
+}
+
+.sh-card.is-turned .sh-card__art {
+  transform: scale(1.045) translate3d(1.4%, 0, 0);
+}
+
+.sh-card__reveal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-top: 1px solid var(--edge);
+  background: rgba(7, 7, 7, 0.72);
+}
+
+.sh-card__reveal-in {
+  display: block;
+  padding: 11px 14px;
+  transform: translate3d(0, 110%, 0);
+  transition: transform 0.6s var(--e-out);
+}
+
+.sh-card.is-live .sh-card__reveal-in {
+  transform: none;
+}
+
+.sh-card__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+}
+
+.sh-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.sh-card__name {
+  margin: 0;
+  font-size: clamp(12.5px, 1.5vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--bone);
+  transition: color 0.4s var(--e-out);
+}
+
+.sh-card.is-live .sh-card__name {
+  color: var(--oxide);
+}
+
+.sh-card__price {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--bone-dim);
+  white-space: nowrap;
+}
+
+.sh-card__note {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--gray);
+  max-width: 34ch;
+}
+
+.sh-card__foot {
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: var(--rail);
+  margin-top: 14px;
+  padding-top: 11px;
+}
+
+.sh-card__fit {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+}
+
+.sh-card__add {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--edge);
+  padding: 8px 12px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  white-space: nowrap;
+  transition:
+    background-color 0.4s var(--e-out),
+    border-color 0.4s var(--e-out),
+    color 0.4s var(--e-out);
+}
+
+.sh-card__add:hover {
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--ink);
+}
+
+.sh-card__size {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--gray);
+  transition: color 0.4s var(--e-out);
+}
+
+.sh-card__add:hover .sh-card__size {
+  color: var(--oxide);
+}
+
+/* ================= collection ================= */
+
+.sh-col {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  padding-block: clamp(78px, 13vh, 172px);
+  border-top: var(--rail);
+}
+
+.sh-col__top {
+  margin-bottom: clamp(36px, 6vw, 96px);
+}
+
+.sh-col__mark {
+  color: var(--bone);
+  margin-bottom: 10px;
+}
+
+.sh-col__sub {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 232, 225, 0.42);
+  margin-bottom: clamp(18px, 3vw, 34px);
+}
+
+.sh-col__quote {
+  max-width: 34ch;
+  margin: 0;
+}
+
+.sh-col__rows {
+  display: grid;
+}
+
+.sh-col__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 68px);
+  border-top: var(--rail);
+  padding-block: clamp(30px, 5vw, 74px);
+}
+
+.sh-col__row:last-child {
+  border-bottom: var(--rail);
+}
+
+/* magazine spread — every second family reads right to left */
+.sh-col__row:nth-of-type(even) .sh-col__lede {
+  order: 2;
+}
+
+.sh-col__row:nth-of-type(even) .sh-col__pieces {
+  order: 1;
+  justify-content: flex-start;
+}
+
+.sh-col__lede {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2.6vw, 40px);
+}
+
+.sh-col__idx {
+  font-family: var(--sans);
+  font-size: clamp(2.4rem, 7vw, 6.4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.78;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 232, 225, 0.28);
+  flex: none;
+}
+
+.sh-col__text {
+  min-width: 0;
+}
+
+.sh-col__name {
+  color: var(--bone);
+  margin-bottom: 12px;
+}
+
+.sh-col__note {
+  margin: 0 0 16px;
+  max-width: 38ch;
+}
+
+.sh-col__meta {
+  display: flex;
+  gap: 22px;
+  border-top: var(--rail);
+  padding-top: 10px;
+  margin-bottom: 18px;
+}
+
+.sh-col__pieces {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: clamp(10px, 1.8vw, 26px);
+}
+
+.sh-col__piece {
+  /* capped, not stretched: three of the four families have exactly one
+     photographed piece, and `flex: 1 1 0` alone let that single preview
+     balloon to the full width of the column with the shot marooned in the
+     middle of it */
+  flex: 0 1 clamp(180px, 23vw, 320px);
+  min-width: 0;
+  display: block;
+  text-align: left;
+  background: var(--ink-2);
+  border: 1px solid var(--edge);
+  transition:
+    transform 0.65s var(--e-out),
+    background-color 0.5s linear,
+    border-color 0.5s linear;
+}
+
+.sh-col__piece:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: var(--smoke);
+}
+
+.sh-col__piece:nth-child(2) {
+  transform: translate3d(0, 22px, 0);
+}
+
+.sh-col__piece:nth-child(2):hover {
+  transform: translate3d(0, 17px, 0);
+}
+
+/* the preview frame follows the photograph, exactly as the card does —
+   a square preview letterboxed every piece except the cap */
+.sh-col__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  padding: clamp(12px, 2vw, 26px);
+}
+
+.sh-col__art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* wide photographs run the full width of the preview */
+.sh-col__art--wide {
+  aspect-ratio: 2 / 1;
+  padding: clamp(8px, 1.2vw, 14px) 0;
+}
+
+.sh-col__art--mid {
+  aspect-ratio: 4 / 3;
+}
+
+.sh-col__art--tall {
+  aspect-ratio: 5 / 8;
+  padding-top: clamp(8px, 1.2vw, 14px);
+  padding-bottom: clamp(8px, 1.2vw, 14px);
+}
+
+.sh-col__tag {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--edge);
+  padding: 10px 12px;
+}
+
+.sh-col__piece-name {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  line-height: 1.3;
+  transition: color 0.4s var(--e-out);
+}
+
+.sh-col__piece:hover .sh-col__piece-name {
+  color: var(--oxide);
+}
+
+/* ================= lookbook ================= */
+
+.sh-look {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  padding-block: clamp(78px, 13vh, 172px);
+  border-top: var(--rail);
+}
+
+.sh-look__title {
+  color: var(--bone);
+  margin-bottom: clamp(24px, 4vw, 54px);
+}
+
+.sh-look__stage {
+  position: relative;
+}
+
+.sh-look__type {
+  position: absolute;
+  z-index: 0;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 11.5vw, 10.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 232, 225, 0.22);
+  will-change: transform;
+}
+
+.sh-look__type--a {
+  top: -3%;
+  left: -1.5vw;
+}
+
+.sh-look__type--b {
+  z-index: 3;
+  bottom: 8%;
+  right: -1vw;
+  -webkit-text-stroke: 1px rgba(236, 232, 225, 0.5);
+}
+
+.sh-look__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 30px);
+}
+
+/* ---------- the spread ----------
+   Every frame here hugs its photograph. The frames used to be placed on
+   row spans longer than their content and left to stretch: the hero sat
+   on three rows against ~800px of picture and the remaining ~700px was
+   bordered, empty --ink-2 — the large black areas between panels. Frames
+   are `start`/`end` aligned instead, the hero carries its own aspect so
+   it fills the column it is given, and the two bottom frames moved up
+   into the space the hero used to hold open. */
+
+.sh-look__hero {
+  grid-column: 1 / span 7;
+  grid-row: 1 / span 2;
+  align-self: start;
+  margin: 0;
+  background: var(--ink-2);
+  border: 1px solid var(--edge);
+  will-change: transform;
+}
+
+.sh-look__hero-art {
+  /* the campaign frame's own proportion (963x1321), so the hero is as
+     tall as its picture instead of as tall as its row span */
+  aspect-ratio: 963 / 1321;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sh-look__hero-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sh-look__hero-art > * {
+  width: 100%;
+  height: 100%;
+}
+
+.sh-look__cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--edge);
+  padding: 12px 14px;
+}
+
+.sh-look__f {
+  margin: 0;
+  background: var(--char);
+  border: 1px solid var(--edge);
+  will-change: transform;
+}
+
+.sh-look__f-art {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sh-look__f-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sh-look__f figcaption {
+  display: block;
+  border-top: 1px solid var(--edge);
+  padding: 10px 12px;
+}
+
+.sh-look__f--a {
+  grid-column: 8 / span 5;
+  grid-row: 1;
+  align-self: start;
+}
+
+/* the stance frame is a narrow accent beside the chest detail — it used
+   to span two rows and stretch ~300px past its own picture */
+.sh-look__f--b {
+  grid-column: 11 / span 2;
+  grid-row: 2;
+  align-self: start;
+}
+
+.sh-look__f--c {
+  grid-column: 1 / span 4;
+  grid-row: 3;
+  align-self: start;
+}
+
+.sh-look__crop {
+  display: block;
+  text-align: left;
+  background: var(--ink-2);
+  border: 1px solid var(--edge);
+  will-change: transform;
+  transition:
+    background-color 0.5s linear,
+    border-color 0.5s linear;
+}
+
+/* the crop is a photograph filling the frame, so lifting the
+   background on hover would only draw a rectangle around it —
+   the border and the caption carry the state instead */
+.sh-look__crop:hover {
+  border-color: var(--smoke);
+}
+
+.sh-look__crop-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+
+.sh-look__crop-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sh-look__crop-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--edge);
+  padding: 11px 12px;
+}
+
+.sh-look__crop:hover .sh-look__crop-cap .num:first-child {
+  color: var(--oxide);
+}
+
+.sh-look__c--a {
+  grid-column: 8 / span 3;
+  grid-row: 2;
+  align-self: start;
+}
+
+.sh-look__c--b {
+  grid-column: 5 / span 4;
+  grid-row: 3;
+  align-self: end;
+}
+
+.sh-look__note {
+  grid-column: 9 / span 4;
+  grid-row: 3;
+  align-self: end;
+  border-top: var(--rail);
+  padding-top: 16px;
+}
+
+.sh-look__note p {
+  margin: 0 0 16px;
+  max-width: 32ch;
+}
+
+.sh-look__note-row {
+  display: flex;
+  gap: 24px;
+}
+
+/* ================= story ================= */
+
+.sh-story {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  padding-block: clamp(78px, 13vh, 172px);
+  border-top: var(--rail);
+}
+
+.sh-story__lede {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(22px, 5vw, 78px);
+  margin-bottom: clamp(44px, 8vw, 118px);
+}
+
+.sh-story__title {
+  color: var(--bone);
+}
+
+.sh-story__copy {
+  display: grid;
+  gap: 18px;
+  border-left: var(--rail);
+  padding-left: clamp(16px, 3vw, 42px);
+}
+
+.sh-story__copy p {
+  margin: 0;
+}
+
+.sh-story__quote {
+  border-top: var(--rail);
+  border-bottom: var(--rail);
+  padding-block: clamp(26px, 5vw, 62px);
+  margin-bottom: clamp(44px, 8vw, 118px);
+}
+
+.sh-story__quote p {
+  margin: 0 0 14px;
+  max-width: 30ch;
+}
+
+.sh-story__pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(26px, 5vw, 74px) clamp(20px, 4vw, 68px);
+  margin-bottom: clamp(40px, 7vw, 104px);
+}
+
+.sh-pillar {
+  border-top: var(--rail);
+  padding-top: 14px;
+}
+
+.sh-pillar__idx {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.sh-pillar__word {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 232, 225, 0.55);
+  margin-bottom: 12px;
+  transition: color 0.6s var(--e-out);
+}
+
+.sh-pillar:hover .sh-pillar__word {
+  color: var(--bone);
+}
+
+.sh-pillar__gloss {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--gray);
+  max-width: 30ch;
+}
+
+.sh-story__close {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-top: var(--rail);
+  padding-top: 16px;
+}
+
+.sh-story__close p {
+  margin: 0;
+  max-width: 38ch;
+}
+
+/* ================= footer ================= */
+
+.sh-foot {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  border-top: var(--rail);
+  padding-top: clamp(48px, 8vh, 110px);
+}
+
+.sh-foot__mark {
+  overflow: hidden;
+  padding-bottom: clamp(10px, 2vw, 26px);
+}
+
+.sh-foot__word {
+  display: block;
+  font-size: 15.6vw;
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--bone);
+  margin-left: -0.012em;
+}
+
+.sh-foot__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 0.6fr)) minmax(0, 1fr);
+  gap: clamp(22px, 3.4vw, 54px);
+  border-top: var(--rail);
+  padding-top: clamp(22px, 3vw, 44px);
+  padding-bottom: clamp(34px, 6vw, 84px);
+}
+
+.sh-foot__tag {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 232, 225, 0.5);
+  margin-bottom: 14px;
+}
+
+.sh-foot__lede {
+  min-width: 0;
+}
+
+.sh-foot__col {
+  min-width: 0;
+}
+
+.sh-foot__head {
+  margin-bottom: 16px;
+  color: var(--gray-dim);
+}
+
+.sh-foot__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sh-foot__link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding-bottom: 3px;
+  transition: color 0.35s var(--e-out);
+}
+
+.sh-foot__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--e-out);
+}
+
+.sh-foot__link:hover {
+  color: var(--bone);
+}
+
+.sh-foot__link:hover::after {
+  transform: scaleX(1);
+}
+
+.sh-foot__count {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--oxide);
+}
+
+.sh-foot__fine {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--gray);
+  max-width: 44ch;
+}
+
+.sh-foot__rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: var(--rail);
+  padding-block: 18px 22px;
+}
+
+.sh-foot__build {
+  color: var(--oxide);
+}
+
+/* ================= narrow ================= */
+
+@media (max-width: 860px) {
+  .sh-shop,
+  .sh-col,
+  .sh-look,
+  .sh-story {
+    padding-block: clamp(56px, 10vh, 96px);
+  }
+
+  .sh-shop__top,
+  .sh-story__lede {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sh-shop__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .sh-shop__grid > .sh-card:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+
+  .sh-shop__showing {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1180px) {
+  .sh-shop__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sh-shop__grid > .sh-card:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+
+  .sh-shop__grid > .sh-card:nth-child(2n) {
+    margin-top: clamp(0px, 3vw, 44px);
+  }
+
+  .sh-story__pillars {
+    gap: 34px 40px;
+  }
+
+  /* the spread re-flows before it collapses: at this width a two-column
+     accent frame is only ~130px across, so the right-hand pair stacks and
+     the three smaller frames take a row of their own */
+  .sh-look__f--a {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+  }
+
+  .sh-look__c--a {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .sh-look__f--b {
+    grid-column: 1 / span 4;
+    grid-row: 3;
+  }
+
+  .sh-look__c--b {
+    grid-column: 5 / span 4;
+    grid-row: 3;
+  }
+
+  .sh-look__f--c {
+    grid-column: 9 / span 4;
+    grid-row: 3;
+  }
+
+  .sh-look__note {
+    grid-column: 1 / span 8;
+    grid-row: 4;
+    align-self: start;
+  }
+}
+
+@media (max-width: 860px) {
+  .sh-col__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .sh-col__row:nth-of-type(even) .sh-col__lede {
+    order: 0;
+  }
+
+  .sh-col__row:nth-of-type(even) .sh-col__pieces {
+    order: 0;
+  }
+
+  .sh-col__pieces {
+    justify-content: flex-start;
+  }
+
+  /* the row is one column here, so a preview may take the full width —
+     the frame now carries the photograph's own aspect, so filling the
+     width fills the frame instead of padding it out */
+  .sh-col__piece {
+    flex: 1 1 0;
+  }
+
+  .sh-col__piece:nth-child(2),
+  .sh-col__piece:nth-child(2):hover {
+    transform: none;
+  }
+
+  .sh-col__sub {
+    -webkit-text-stroke: 0.6px rgba(236, 232, 225, 0.42);
+  }
+}
+
+@media (max-width: 860px) {
+  .sh-look__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .sh-look__hero,
+  .sh-look__f--a,
+  .sh-look__f--b,
+  .sh-look__f--c,
+  .sh-look__c--a,
+  .sh-look__c--b,
+  .sh-look__note {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: auto;
+  }
+
+  /* the hero keeps the campaign frame's aspect here too — a fixed height
+     over a full-width column only cropped the figure */
+
+  .sh-look__type {
+    font-size: clamp(2.2rem, 15vw, 5rem);
+  }
+
+  .sh-look__type--a {
+    top: -5%;
+    left: 0;
+  }
+
+  .sh-look__type--b {
+    bottom: 2%;
+    right: 0;
+  }
+
+  .sh-story__copy {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .sh-story__pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .sh-foot__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 22px;
+  }
+
+  .sh-foot__lede,
+  .sh-foot__col--wide {
+    grid-column: 1 / -1;
+  }
+
+  .sh-foot__word {
+    font-size: 17.5vw;
+  }
+
+  .sh-foot__rule {
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  /* the card frame keeps the aspect of its own photograph on narrow
+     screens too. It used to be forced square here, which put the
+     sneaker back inside a box two and a half times its own height —
+     the widest piece in the smallest frame. */
+
+  .sh-card__note {
+    max-width: none;
+  }
+}
+
+/* the turn is a desktop affordance only */
+@media (hover: none) {
+  .sh-card.is-live .sh-card__frame {
+    transform: none;
+  }
+
+  .sh-card.is-live .sh-card__reveal-in {
+    transform: translate3d(0, 110%, 0);
+  }
+}

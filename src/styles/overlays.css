@@ -1,0 +1,1053 @@
+/* ============================================================
+   AFTERFORM — overlays
+   Cart drawer / search / object view / trial checkout.
+   Every class is namespaced `af-` so it cannot collide with the
+   shop or scene sheets. Tokens only, transitions only.
+   ============================================================ */
+
+/* ---------------- shared bits ---------------- */
+
+.af-x {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding: 6px 0;
+  transition: color 0.35s var(--e-out);
+}
+
+.af-x:hover {
+  color: var(--bone);
+}
+
+.af-quiet {
+  align-self: flex-start;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  transition: color 0.3s var(--e-out);
+}
+
+.af-quiet:hover {
+  color: var(--oxide);
+}
+
+.af-step {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--edge);
+}
+
+.af-step__btn {
+  width: 34px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--bone-dim);
+  transition:
+    background-color 0.3s var(--e-out),
+    color 0.3s var(--e-out);
+}
+
+.af-step__btn:hover:not(:disabled) {
+  background: var(--smoke);
+  color: var(--bone);
+}
+
+.af-step__btn:disabled {
+  color: var(--gray-dim);
+  cursor: not-allowed;
+}
+
+.af-step__n {
+  min-width: 34px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--bone);
+  border-inline: 1px solid var(--edge);
+  padding-block: 9px;
+}
+
+/* ================= 1 / CART DRAWER ================= */
+
+.af-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.7s;
+}
+
+.af-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s linear 0s;
+}
+
+.af-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(4, 4, 5, 0.68);
+  opacity: 0;
+  cursor: default;
+  transition: opacity 0.6s var(--e-out);
+}
+
+.af-drawer.is-open .af-drawer__scrim {
+  opacity: 1;
+}
+
+.af-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(438px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-2);
+  border-left: 1px solid var(--edge);
+  transform: translate3d(101%, 0, 0);
+  transition: transform 0.72s var(--e-out);
+}
+
+.af-drawer.is-open .af-drawer__panel {
+  transform: translate3d(0, 0, 0);
+}
+.af-drawer__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--edge);
+}
+
+.af-drawer__count {
+  margin-left: 8px;
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--oxide);
+}
+
+.af-drawer__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+.af-drawer__void {
+  font-size: clamp(2rem, 8vw, 2.9rem);
+  color: var(--bone);
+}
+
+.af-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.af-row {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--edge);
+}
+.af-row__art {
+  display: block;
+  width: 74px;
+  padding: 6px;
+  background: var(--char);
+  border: 1px solid var(--edge);
+  transition: border-color 0.4s var(--e-out);
+}
+
+.af-row__art:hover {
+  border-color: var(--gray-dim);
+}
+
+/* a square field rather than height:auto: the photographed pieces run
+   from 1:2 (the pant) to 2.4:1 (the sneaker), and letting each set its
+   own height made the cart rows step up and down. The plate is levelled
+   onto --char, so the space it does not fill cannot be seen. */
+.af-row__svg {
+  width: 100%;
+  height: 62px;
+}
+
+.af-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.af-row__name {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone);
+  line-height: 1.35;
+  transition: color 0.35s var(--e-out);
+}
+
+.af-row__name:hover {
+  color: var(--oxide);
+}
+
+.af-row__meta {
+  margin: 0;
+}
+
+.af-row__ctl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+.af-remove {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  transition: color 0.3s var(--e-out);
+}
+
+.af-remove:hover {
+  color: var(--bone);
+}
+
+.af-row__sum {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--bone-dim);
+  white-space: nowrap;
+}
+
+.af-drawer__foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 26px;
+  border-top: 1px solid var(--edge);
+  background: var(--ink);
+}
+
+.af-drawer__sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.af-drawer__total {
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--bone);
+}
+
+.af-drawer__note {
+  margin: 8px 0 18px;
+}
+/* ============ shared full-screen surface ============ */
+
+.af-search,
+.af-detail,
+.af-checkout {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.5s var(--e-out),
+    transform 0.66s var(--e-out),
+    visibility 0s linear 0.66s;
+}
+
+.af-search.is-open,
+.af-detail.is-open,
+.af-checkout.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.5s var(--e-out),
+    transform 0.7s var(--e-out),
+    visibility 0s linear 0s;
+}
+
+.af-search {
+  z-index: 52;
+}
+.af-detail {
+  z-index: 54;
+}
+.af-checkout {
+  z-index: 56;
+}
+
+.af-search__top,
+.af-detail__top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px var(--pad) 14px;
+  background: var(--ink);
+  border-bottom: 1px solid var(--edge);
+}
+/* ================= 2 / SEARCH ================= */
+
+.af-search__inner {
+  padding: clamp(36px, 9vh, 96px) var(--pad) 96px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.af-search__field {
+  border-bottom: 1px solid var(--edge);
+  transition: border-color 0.4s var(--e-out);
+}
+
+.af-search__field:focus-within {
+  border-bottom-color: var(--oxide);
+}
+
+.af-search__input {
+  width: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  padding: 0 0 14px;
+  font-family: var(--sans);
+  font-size: clamp(1.9rem, 7vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.af-search__input::placeholder {
+  color: var(--smoke);
+  opacity: 1;
+}
+
+.af-search__input:focus-visible {
+  outline: none;
+}
+
+.af-search__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.af-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--edge);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+  transition:
+    color 0.35s var(--e-out),
+    border-color 0.35s var(--e-out);
+}
+
+.af-chip:hover {
+  color: var(--bone);
+  border-color: var(--bone-dim);
+}
+
+.af-search__found {
+  margin-top: clamp(34px, 6vh, 62px);
+}
+
+.af-search__count {
+  margin: 0 0 12px;
+}
+
+.af-search__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--edge);
+}
+
+.af-hit {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 62px 1fr auto auto;
+  align-items: center;
+  gap: clamp(14px, 3vw, 34px);
+  padding: 14px 4px;
+  text-align: left;
+  border-bottom: 1px solid var(--edge);
+  transition: background-color 0.35s var(--e-out);
+}
+
+.af-hit:hover {
+  background: var(--ink-2);
+}
+.af-hit__art {
+  display: block;
+  width: 62px;
+  padding: 4px;
+  background: var(--char);
+}
+
+.af-hit__svg {
+  width: 100%;
+  height: 54px;
+}
+
+.af-hit__name {
+  font-size: clamp(0.95rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--bone);
+  line-height: 1.1;
+}
+
+.af-hit:hover .af-hit__name {
+  color: var(--oxide);
+}
+
+.af-hit__cat {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+}
+
+.af-hit__price {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--bone-dim);
+  white-space: nowrap;
+}
+
+.af-search__none {
+  margin-top: clamp(40px, 8vh, 90px);
+  color: var(--gray-dim);
+}
+/* ================= 3 / OBJECT VIEW ================= */
+
+.af-detail__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 78px);
+  align-items: start;
+  padding: clamp(28px, 5vw, 64px) var(--pad) 110px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.af-detail__left {
+  position: sticky;
+  top: 96px;
+}
+
+.af-detail__info {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+/* ---- the 360 viewer ---- */
+
+.af-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.af-viewer__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 40px);
+  background: var(--ink-2);
+  border: 1px solid var(--edge);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  transition: border-color 0.4s var(--e-out);
+}
+
+.af-viewer__stage:hover {
+  border-color: var(--smoke);
+}
+
+.af-viewer__stage.is-live {
+  cursor: grabbing;
+  border-color: var(--gray-dim);
+}
+
+/* the unphotographed archive pieces: nothing to grab */
+.af-viewer__stage--still,
+.af-viewer__stage--still:hover {
+  cursor: default;
+  border-color: var(--edge);
+}
+
+/* height follows the photograph, but the wide pieces get a floor so the
+   sneaker does not arrive in a 200px stage while the pant fills the page */
+.af-viewer__svg {
+  width: 100%;
+  height: auto;
+  min-height: min(44vh, 360px);
+  max-height: 62vh;
+  pointer-events: none;
+}
+.af-viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  padding: 6px 0;
+}
+
+.af-viewer__arrow {
+  width: 42px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--gray);
+  transition:
+    color 0.3s var(--e-out),
+    background-color 0.3s var(--e-out);
+}
+
+.af-viewer__arrow:hover {
+  color: var(--bone);
+  background: var(--char);
+}
+
+.af-viewer__angle {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--bone-dim);
+}
+
+.af-viewer__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2.4vw, 26px);
+}
+
+.af-viewer__hint {
+  margin: 0;
+}
+.af-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  transition: color 0.35s var(--e-out);
+}
+
+.af-preset__dot {
+  width: 5px;
+  height: 5px;
+  background: var(--gray-dim);
+  transition:
+    background-color 0.35s var(--e-out),
+    transform 0.4s var(--e-out);
+}
+
+.af-preset:hover {
+  color: var(--bone-dim);
+}
+
+.af-preset:hover .af-preset__dot {
+  background: var(--bone-dim);
+}
+
+.af-preset.is-on {
+  color: var(--bone);
+}
+
+.af-preset.is-on .af-preset__dot {
+  background: var(--oxide);
+  transform: scale(1.4);
+}
+
+/* ---- the written half ---- */
+
+.af-detail__eyebrow {
+  margin-bottom: 14px;
+}
+
+.af-detail__name {
+  color: var(--bone);
+}
+.af-detail__price {
+  margin: 18px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--oxide);
+}
+
+.af-detail__blurb {
+  margin: 20px 0 0;
+}
+
+.af-spec {
+  margin: clamp(26px, 4vw, 40px) 0 0;
+  border-top: 1px solid var(--edge);
+}
+
+.af-spec__row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+
+.af-spec__k {
+  margin: 0;
+  padding-top: 2px;
+}
+
+.af-spec__v {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  line-height: 1.5;
+}
+
+.af-field {
+  margin-top: clamp(24px, 3.4vw, 34px);
+}
+
+.af-field__label {
+  margin-bottom: 12px;
+}
+.af-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.af-size {
+  min-width: 58px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--edge);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--bone-dim);
+  transition:
+    color 0.3s var(--e-out),
+    border-color 0.3s var(--e-out),
+    background-color 0.3s var(--e-out);
+}
+
+.af-size:hover {
+  border-color: var(--bone-dim);
+  color: var(--bone);
+}
+
+.af-size.is-on {
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--ink);
+}
+
+.af-size--static {
+  margin: 0;
+  padding-inline: 16px;
+  width: max-content;
+  color: var(--gray);
+  cursor: default;
+}
+
+.af-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+.af-detail__add {
+  flex: 1 1 240px;
+}
+
+.af-detail__note {
+  margin: 18px 0 0;
+  font-style: normal;
+}
+
+/* ---- related strip ---- */
+
+.af-related {
+  grid-column: 1 / -1;
+  margin-top: clamp(48px, 8vw, 104px);
+}
+
+.af-related__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  margin-bottom: 22px;
+}
+
+.af-related__head p {
+  margin: 0;
+}
+
+.af-related__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vw, 26px);
+  /* the three plates are cut to three different proportions, so they hang
+     from the top of the row rather than stretching to the tallest */
+  align-items: start;
+}
+
+.af-related__card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+/* The related plate follows its own photograph, the same four shapes the
+   archive card uses. A single 4:5 box was letterboxing the sneaker and
+   the sunglasses into a strip about a third of the frame's height — no
+   visible rectangle, because the padding is the plate's own tone, but a
+   small photograph in a large frame all the same. */
+.af-related__art {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: clamp(10px, 2vw, 22px);
+  background: var(--ink-2);
+  border: 1px solid var(--edge);
+  transition: border-color 0.4s var(--e-out);
+}
+
+.af-related__art--wide {
+  aspect-ratio: 2 / 1;
+  padding: clamp(8px, 1.4vw, 14px) 0;
+}
+
+.af-related__art--mid {
+  aspect-ratio: 4 / 3;
+}
+
+.af-related__art--tall {
+  aspect-ratio: 5 / 8;
+  padding-top: clamp(7px, 1.2vw, 13px);
+  padding-bottom: clamp(7px, 1.2vw, 13px);
+}
+
+.af-related__card:hover .af-related__art {
+  border-color: var(--gray-dim);
+}
+
+.af-related__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.af-related__name {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  line-height: 1.4;
+  transition: color 0.3s var(--e-out);
+}
+
+.af-related__card:hover .af-related__name {
+  color: var(--bone);
+}
+
+.af-related__price {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--gray-dim);
+}
+/* ================= 4 / TRIAL CHECKOUT ================= */
+
+.af-checkout__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(64px, 14vh, 150px) var(--pad) 110px;
+}
+
+.af-checkout__eyebrow {
+  margin-bottom: clamp(18px, 3vw, 30px);
+}
+
+.af-checkout__display {
+  max-width: 22ch;
+  /* capped below --d-lg so the longest word cannot push a sideways scroll */
+  font-size: clamp(2.2rem, 7.4vw, 5.8rem);
+  color: var(--bone);
+}
+
+.af-checkout__copy {
+  margin-top: clamp(26px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.af-checkout__copy p {
+  margin: 0;
+}
+
+.af-code {
+  margin-top: clamp(30px, 5vw, 48px);
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--edge);
+  max-width: 520px;
+}
+
+.af-code__label {
+  margin-bottom: 14px;
+}
+
+.af-code__value {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(1.3rem, 4.4vw, 2.1rem);
+  letter-spacing: 0.16em;
+  color: var(--oxide);
+}
+
+.af-code__note {
+  margin: 14px 0 0;
+}
+.af-checkout__none {
+  margin: clamp(30px, 5vw, 48px) 0 0;
+}
+
+.af-recap {
+  margin-top: clamp(38px, 6vw, 62px);
+}
+
+.af-recap__head {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  margin-bottom: 6px;
+}
+
+.af-recap__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.af-recap__row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: clamp(14px, 3vw, 32px);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+
+.af-recap__name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.af-recap__meta,
+.af-recap__cash {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  white-space: nowrap;
+}
+.af-recap__totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 4vw, 48px);
+  margin-top: 22px;
+}
+
+.af-total {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.af-total__v {
+  font-size: clamp(1.4rem, 4.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--bone);
+}
+
+.af-total--launch .af-total__v {
+  color: var(--oxide);
+}
+
+.af-checkout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(38px, 6vw, 62px);
+}
+
+/* ================= narrow ================= */
+
+@media (max-width: 860px) {
+  .af-drawer__panel {
+    width: 100%;
+    border-left: 0;
+  }
+
+  .af-row {
+    grid-template-columns: 62px 1fr;
+    gap: 14px;
+    padding: 18px var(--pad);
+  }
+
+  .af-row__art {
+    width: 62px;
+  }
+  .af-row__sum {
+    grid-column: 2;
+  }
+
+  .af-drawer__head {
+    padding: 18px var(--pad) 14px;
+  }
+
+  .af-drawer__foot {
+    padding: 18px var(--pad) 24px;
+  }
+
+  .af-drawer__empty {
+    padding: 24px var(--pad);
+  }
+
+  .af-hit {
+    grid-template-columns: 52px 1fr auto;
+    gap: 14px;
+  }
+
+  .af-hit__art {
+    width: 52px;
+  }
+
+  .af-hit__cat {
+    display: none;
+  }
+
+  .af-detail__inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 88px;
+  }
+
+  .af-detail__left {
+    position: static;
+    top: auto;
+  }
+
+  .af-viewer__svg {
+    max-height: 48vh;
+  }
+
+  .af-spec__row {
+    grid-template-columns: 92px 1fr;
+  }
+  .af-detail__actions .btn {
+    width: 100%;
+  }
+
+  .af-related__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .af-related__grid li:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .af-checkout__display {
+    max-width: none;
+  }
+
+  .af-checkout__actions .btn {
+    width: 100%;
+  }
+
+  .af-search__inner {
+    padding-bottom: 72px;
+  }
+}
